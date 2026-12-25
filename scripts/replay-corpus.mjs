@@ -19,7 +19,7 @@ const help = `Usage: node scripts/replay-corpus.mjs [options]
 Compare deterministic diagram output between two Archify revisions or directories.
 
 Options:
-  --base <ref|dir>       Baseline Git ref or directory (default: origin/dev)
+  --base <ref|dir>       Baseline Git ref or directory (default: origin/main)
   --candidate <ref|dir>  Candidate Git ref or directory (default: .)
   --corpus <path>        JSON file or directory; repeat for multiple inputs
                          (default: examples/ and archify/examples/)
@@ -39,7 +39,7 @@ Use ./ or an absolute path for a directory. Refs run in temporary worktrees.
 
 export function parseArgs(args) {
   const options = {
-    base: 'origin/dev', candidate: '.', corpus: [], types: null, limit: null,
+    base: 'origin/main', candidate: '.', corpus: [], types: null, limit: null,
     evidenceRepoRoot: null, browserCheck: false, json: null, markdown: null, allowDiffs: false, help: false,
   };
   const values = new Map([

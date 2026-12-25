@@ -18,6 +18,8 @@ jobs:
     uses: ./.github/workflows/ci.yml
 
   release:
+    # 本家の版を、フォークの Release として公開しない。
+    if: github.repository == 'tt-a1i/archify'
     needs: verify
     runs-on: ubuntu-latest
     steps:

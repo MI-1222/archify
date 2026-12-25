@@ -140,7 +140,8 @@ jobs:
   publish:
     name: publish to npm
     needs: [contract, adapter-release]
-    if: startsWith(github.ref, 'refs/tags/archify-dsh-v')
+    # npm の `@tt-a1i/archify-dsh` は本家のパッケージのため、フォークからは公開しない。
+    if: startsWith(github.ref, 'refs/tags/archify-dsh-v') && github.repository == 'tt-a1i/archify'
     runs-on: ubuntu-latest
     permissions:
       contents: write
