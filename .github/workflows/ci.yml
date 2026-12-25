@@ -500,7 +500,9 @@ jobs:
         with:
           package-manager-cache: false
           node-version: '22.23.5'
+      # Release とタグは本家にだけあるため、フォークでは照合しない。
       - name: Public notifier manifest must reference an existing stable Release
+        if: github.repository == 'tt-a1i/archify'
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
@@ -938,7 +940,8 @@ jobs:
         run: scripts/windows-path-fixtures.ps1 -NodeVersion '${{ matrix.node-version }}' -Cleanup
 
   deploy-pages:
-    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    # 本家名義のサイトをフォークから配信しない。
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main' && github.repository == 'tt-a1i/archify'
     needs: [test, canonical-test, webm-artifact, zip-freshness, published-update-manifest, package-smoke, windows-test-portability, website]
     runs-on: ubuntu-latest
     concurrency:
@@ -991,7 +994,7 @@ jobs:
   # Enable after configuring a Pages project with production branch main.
   # Disable Git-connected automatic deployments so they cannot bypass these gates.
   deploy-cloudflare:
-    if: github.event_name == 'push' && github.ref == 'refs/heads/main' && vars.CLOUDFLARE_PAGES_PROJECT != ''
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main' && vars.CLOUDFLARE_PAGES_PROJECT != '' && github.repository == 'tt-a1i/archify'
     needs: [test, canonical-test, webm-artifact, zip-freshness, published-update-manifest, package-smoke, windows-test-portability, website]
     runs-on: ubuntu-latest
     concurrency:

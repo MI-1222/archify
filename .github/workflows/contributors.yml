@@ -15,6 +15,8 @@ concurrency:
 
 jobs:
   update:
+    # データ用ブランチへの push は本家だけで行う。
+    if: github.repository == 'tt-a1i/archify'
     runs-on: ubuntu-latest
     timeout-minutes: 15
     steps:
