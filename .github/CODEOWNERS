@@ -1,8 +1,8 @@
 # Require owner review across the repository so integration branches can rely on PR reviews without Restrict updates.
-* @tt-a1i
+* @MI-1222
 
 # Keep repository governance and automation changes under the owner's review.
-/.github/CODEOWNERS @tt-a1i
-/.github/workflows/** @tt-a1i
-/.github/actions/** @tt-a1i
-/SECURITY.md @tt-a1i
+/.github/CODEOWNERS @MI-1222
+/.github/workflows/** @MI-1222
+/.github/actions/** @MI-1222
+/SECURITY.md @MI-1222
